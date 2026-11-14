@@ -6,10 +6,18 @@ Formats (https://jedisct1.github.io/minisign/):
   base64(global_sig[64]); ``ED`` signs BLAKE2b-512(file) (the default since minisign 0.10), legacy ``Ed`` signs the
   file itself; the global signature covers sig[64] + the trusted comment text.
 
-``generate_keypair()`` writes a real minisign key pair (secret key UNENCRYPTED, kdf "none", as `minisign -G -W` does;
-encrypt it later with `minisign -C`). ``sign()`` reads either that format or the unencrypted TEST key format
-(``Ed`` | key_id | seed[32]) used by the tests. Encrypted (scrypt) minisign secret keys are not supported here: sign
-those with the minisign CLI.
+``generate_keypair()`` writes a real minisign key pair (secret key UNENCRYPTED, kdf "none", as `minisign -G -W` does).
+``encrypt_secret()`` turns it into a passphrase-protected minisign secret key (kdf "Sc": scrypt, as the minisign CLI
+writes them). ``sign()`` reads unencrypted and encrypted minisign secret keys (the passphrase comes from a callback)
+and the unencrypted TEST key format (``Ed`` | key_id | seed[32]) used by the tests.
+
+minisign secret key layout (base64 on the second line), 158 bytes:
+``sig_alg "Ed" | kdf_alg ("Sc" or 00 00) | chk_alg "B2" | kdf_salt[32] | opslimit u64le | memlimit u64le |
+keynum_sk[104] = key_id[8] | ed25519_sk[64] (seed + public key) | checksum[32]``. checksum = BLAKE2b-256(sig_alg | key_id |
+ed25519_sk). With "Sc", keynum_sk is XORed with scrypt(passphrase, salt, N, r, p, 104 bytes), N/r/p derived from
+opslimit/memlimit like libsodium's crypto_pwhash_scryptsalsa208sha256 (``_scrypt_params``). Defaults are minisign's
+(opslimit 33554432, memlimit 1 GiB -> N=2^20, r=8, p=1). Written from the minisign/libsodium sources; not yet
+cross-checked against the minisign binary (not installed here).
 """
 
 from __future__ import annotations
@@ -24,6 +32,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 
 
 KDF_NONE = bytes(2)  # minisign secret key without a passphrase
+KDF_SCRYPT = b"Sc"
+OPSLIMIT_SENSITIVE = 33554432        # libsodium crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE (minisign default)
+MEMLIMIT_SENSITIVE = 1073741824      # ..._MEMLIMIT_SENSITIVE
 
 
 class MinisignError(Exception):
@@ -115,22 +126,80 @@ def generate_keypair(comment: str = "drawbridge index") -> tuple[str, str]:
     return pub, sec
 
 
-def _secret(text: str) -> tuple[bytes, bytes]:
+def _scrypt_params(opslimit: int, memlimit: int) -> tuple[int, int, int]:
+    """libsodium's pickparams() for crypto_pwhash_scryptsalsa208sha256: returns (N, r, p)."""
+    opslimit = max(opslimit, 32768)
+    r = 8
+    if opslimit < memlimit // 32:
+        p = 1
+        max_n = opslimit // (r * 4)
+    else:
+        max_n = memlimit // (r * 128)
+    n_log2 = 1
+    while n_log2 < 63 and (1 << n_log2) <= max_n // 2:
+        n_log2 += 1
+    if not opslimit < memlimit // 32:
+        maxrp = min((opslimit // 4) // (1 << n_log2), 0x3FFFFFFF)
+        p = maxrp // r
+    return 1 << n_log2, r, max(1, p)
+
+
+def _stream(password: str, salt: bytes, opslimit: int, memlimit: int) -> bytes:
+    n, r, p = _scrypt_params(opslimit, memlimit)
+    return hashlib.scrypt(password.encode("utf-8"), salt=salt, n=n, r=r, p=p, dklen=104,
+                          maxmem=128 * r * n * p + 128 * r * (n + p + 2) + (64 << 20))
+
+
+def is_encrypted(text: str) -> bool:
+    _, raw = _payload(text, "secret key")
+    return len(raw) == 158 and raw[2:4] == KDF_SCRYPT
+
+
+def encrypt_secret(text: str, password: str, opslimit: int = OPSLIMIT_SENSITIVE,
+                   memlimit: int = MEMLIMIT_SENSITIVE) -> str:
+    """Unencrypted minisign secret key text -> scrypt-encrypted minisign secret key text."""
+    _, raw = _payload(text, "secret key")
+    if len(raw) != 158 or raw[:2] != b"Ed" or raw[2:4] != KDF_NONE or raw[4:6] != b"B2":
+        raise MinisignError("not an unencrypted minisign secret key")
+    keynum = raw[54:158]
+    if hashlib.blake2b(b"Ed" + keynum[:72], digest_size=32).digest() != keynum[72:]:
+        raise MinisignError("secret key checksum mismatch")
+    salt = os.urandom(32)
+    enc = bytes(a ^ b for a, b in zip(keynum, _stream(password, salt, opslimit, memlimit)))
+    out = (b"Ed" + KDF_SCRYPT + b"B2" + salt + opslimit.to_bytes(8, "little") + memlimit.to_bytes(8, "little") + enc)
+    return "untrusted comment: minisign encrypted secret key\n" + base64.b64encode(out).decode() + "\n"
+
+
+def _secret(text: str, password=None) -> tuple[bytes, bytes]:
+    """(key_id, ed25519 seed) from a secret key file text. `password`: a str or a zero-argument callable."""
     _, raw = _payload(text, "secret key")
     if len(raw) == 42 and raw[:2] == b"Ed":  # drawbridge TEST key format
         return raw[2:10], raw[10:42]
     if len(raw) == 158 and raw[:2] == b"Ed" and raw[4:6] == b"B2":
-        if raw[2:4] != KDF_NONE:
-            raise MinisignError("encrypted minisign secret key: sign with the minisign CLI")
-        key_id, sk64, chk = raw[54:62], raw[62:126], raw[126:158]
+        keynum = raw[54:158]
+        if raw[2:4] == KDF_SCRYPT:
+            if password is None:
+                raise MinisignError("encrypted secret key: a passphrase is needed")
+            pw = password() if callable(password) else password
+            salt = raw[6:38]
+            ops, mem = int.from_bytes(raw[38:46], "little"), int.from_bytes(raw[46:54], "little")
+            keynum = bytes(a ^ b for a, b in zip(keynum, _stream(pw, salt, ops, mem)))
+        elif raw[2:4] != KDF_NONE:
+            raise MinisignError("unknown key derivation in the secret key")
+        key_id, sk64, chk = keynum[:8], keynum[8:72], keynum[72:104]
         if hashlib.blake2b(b"Ed" + key_id + sk64, digest_size=32).digest() != chk:
-            raise MinisignError("secret key checksum mismatch")
+            raise MinisignError("wrong passphrase or damaged secret key (checksum mismatch)")
         return key_id, sk64[:32]
     raise MinisignError("unsupported secret key format")
 
 
-def sign(data: bytes, secret_text: str, trusted_comment: str = "", prehash: bool = True) -> str:
-    key_id, seed = _secret(secret_text)
+def public_key_of(secret_text: str, password=None) -> PublicKey:
+    key_id, seed = _secret(secret_text, password)
+    return PublicKey(key_id, Ed25519PrivateKey.from_private_bytes(seed).public_key())
+
+
+def sign(data: bytes, secret_text: str, trusted_comment: str = "", prehash: bool = True, password=None) -> str:
+    key_id, seed = _secret(secret_text, password)
     sk = Ed25519PrivateKey.from_private_bytes(seed)
     msg = hashlib.blake2b(data, digest_size=64).digest() if prehash else data
     sig = sk.sign(msg)

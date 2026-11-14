@@ -5,9 +5,9 @@
     python tools/index_tools.py build --out build/            # index.json from plugins/, boards.yaml, releases.yaml
     python tools/index_tools.py check-releases                # clone each release, compare commit + tree hash
     python tools/index_tools.py verify <dir> --key <pubkey>   # minisign signature of <dir>/index.json
-    python tools/index_tools.py sign <dir> --key <secret key>   # unencrypted minisign key or the TEST key
+    python tools/index_tools.py sign <dir> --key <secret key>   # minisign key (encrypted: asks for the passphrase)
 
-The real index key's secret half stays outside every repo (maintainer only). With an encrypted key use the CLI:
+The real index key's secret half stays outside every repo (maintainer only). The minisign CLI works too:
     minisign -S -s <secret key> -m index.json -t "drawbridge-index <date>"
 
 Tree hash (same definition as Drawbridge's ``store/fetch.py``): sha256 over the sorted lines
@@ -197,9 +197,15 @@ def main() -> None:
         import datetime
         d = Path(a.dir)
         tc = f"drawbridge-index {datetime.date.today().isoformat()} file:index.json"
-        sig = minisign.sign((d / "index.json").read_bytes(), Path(a.key).read_text(), tc)
+        import getpass
+        sec = Path(a.key).read_text()
+        ask = (lambda: getpass.getpass(f"Passphrase for {a.key}: ")) if minisign.is_encrypted(sec) else None
+        sig = minisign.sign((d / "index.json").read_bytes(), sec, tc, password=ask)
+        # check against the published key before writing anything
+        minisign.verify((d / "index.json").read_bytes(), sig,
+                        [minisign.load_public_key((ROOT / "keys" / "drawbridge-index.pub").read_text())])
         (d / "index.json.minisig").write_bytes(sig.encode())
-        print("signed:", d / "index.json.minisig")
+        print("signed and verified against keys/drawbridge-index.pub:", d / "index.json.minisig")
 
 if __name__ == "__main__":
     main()

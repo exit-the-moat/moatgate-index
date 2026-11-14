@@ -7,7 +7,7 @@ build/
 dist/
 node_modules/
 web/dist/
-src/drawbridge/static/
+src/moatgate/static/
 .data/
 .pip.log
 *.log

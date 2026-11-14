@@ -1,4 +1,4 @@
-"""Drawbridge index tools: validate, pin a release, build index.json, check releases, verify and (TEST-only) sign.
+"""Moatgate index tools: validate, pin a release, build index.json, check releases, verify and (TEST-only) sign.
 
     python tools/index_tools.py validate
     python tools/index_tools.py pin <plugin-repo-path> [--trust official] [--commit <sha>]
@@ -8,9 +8,9 @@
     python tools/index_tools.py sign <dir> --key <secret key>   # minisign key (encrypted: asks for the passphrase)
 
 The real index key's secret half stays outside every repo (maintainer only). The minisign CLI works too:
-    minisign -S -s <secret key> -m index.json -t "drawbridge-index <date>"
+    minisign -S -s <secret key> -m index.json -t "moatgate-index <date>"
 
-Tree hash (same definition as Drawbridge's ``store/fetch.py``): sha256 over the sorted lines
+Tree hash (same definition as Moatgate's ``store/fetch.py``): sha256 over the sorted lines
 ``<path>\\0<sha256 of the blob bytes>\\n`` for every file in the commit.
 """
 
@@ -30,7 +30,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import minisign_py as minisign  # noqa: E402  (a copy of drawbridge/minisign.py; keep them in sync)
+import minisign_py as minisign  # noqa: E402  (a copy of moatgate/minisign.py; keep them in sync)
 
 
 def git(*args: str, cwd: Path) -> str:
@@ -103,11 +103,16 @@ def build(root: Path, out: Path) -> Path:
 def pin(repo: Path, trust: str, commit: str | None, root: Path = ROOT) -> Path:
     """Add or update plugins/<id>.yaml with a release pinned to a commit of a local plugin checkout."""
     commit = commit or git("rev-parse", "HEAD", cwd=repo).strip()
-    m = yaml.safe_load(git("show", f"{commit}:drawbridge.yaml", cwd=repo))
+    mf = "moatgate.yaml"
+    try:
+        git("cat-file", "-e", f"{commit}:{mf}", cwd=repo)
+    except subprocess.CalledProcessError:
+        mf = "drawbridge.yaml"  # releases from before the rename to Moatgate
+    m = yaml.safe_load(git("show", f"{commit}:{mf}", cwd=repo))
     f = root / "plugins" / f"{m['id']}.yaml"
     entry = load_yaml(f) if f.exists() else {
         "id": m["id"], "name": m["display_name"], "summary": m.get("summary", ""), "modality": m["modality"],
-        "repo": f"https://github.com/exit-the-moat/drawbridge-plugin-{m['id']}", "maintainer": "exit-the-moat",
+        "repo": f"https://github.com/exit-the-moat/moatgate-plugin-{m['id']}", "maintainer": "exit-the-moat",
         "trust": trust, "code_licence": "Apache-2.0",
         "models": [{"repo": w["repo"], "licence": w.get("licence", "see model card"),
                     **({"size_gb": w["size_gb"]} if "size_gb" in w else {})} for w in m.get("models", [])],
@@ -116,8 +121,8 @@ def pin(repo: Path, trust: str, commit: str | None, root: Path = ROOT) -> Path:
     req = m.get("requires", {})
     rel = {
         "version": m["version"], "tag": f"v{m['version']}", "commit": commit,
-        "tree_sha256": tree_hash_git(repo, commit), "manifest_sha256": blob_sha256(repo, commit, "drawbridge.yaml"),
-        "plugin_api": req.get("plugin_api", 1), "drawbridge": req.get("drawbridge", ">=0.1"),
+        "tree_sha256": tree_hash_git(repo, commit), "manifest_sha256": blob_sha256(repo, commit, mf),
+        "plugin_api": req.get("plugin_api", 1), "moatgate": req.get("moatgate", ">=0.1"),
         "runtime": req.get("runtime", "none"),
         **({"firmware": req["firmware"]} if req.get("firmware") else {}),
         **({"tt_kmd": req["tt_kmd"]} if req.get("tt_kmd") else {}),
@@ -196,16 +201,16 @@ def main() -> None:
     elif a.cmd == "sign":
         import datetime
         d = Path(a.dir)
-        tc = f"drawbridge-index {datetime.date.today().isoformat()} file:index.json"
+        tc = f"moatgate-index {datetime.date.today().isoformat()} file:index.json"
         import getpass
         sec = Path(a.key).read_text()
         ask = (lambda: getpass.getpass(f"Passphrase for {a.key}: ")) if minisign.is_encrypted(sec) else None
         sig = minisign.sign((d / "index.json").read_bytes(), sec, tc, password=ask)
         # check against the published key before writing anything
         minisign.verify((d / "index.json").read_bytes(), sig,
-                        [minisign.load_public_key((ROOT / "keys" / "drawbridge-index.pub").read_text())])
+                        [minisign.load_public_key((ROOT / "keys" / "moatgate-index.pub").read_text())])
         (d / "index.json.minisig").write_bytes(sig.encode())
-        print("signed and verified against keys/drawbridge-index.pub:", d / "index.json.minisig")
+        print("signed and verified against keys/moatgate-index.pub:", d / "index.json.minisig")
 
 if __name__ == "__main__":
     main()

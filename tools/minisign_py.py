@@ -99,7 +99,7 @@ def verify(data: bytes, sig_text: str, keys: list[PublicKey]) -> str:
 
 
 # ---------------------------------------------------------------- TEST ONLY
-def generate_test_keypair(comment: str = "TEST ONLY drawbridge index key") -> tuple[str, str]:
+def generate_test_keypair(comment: str = "TEST ONLY moatgate index key") -> tuple[str, str]:
     """Returns (public key file text, TEST secret key file text). Never use for a real index."""
     seed = os.urandom(32)
     key_id = os.urandom(8)
@@ -111,7 +111,7 @@ def generate_test_keypair(comment: str = "TEST ONLY drawbridge index key") -> tu
     return pub, sec
 
 
-def generate_keypair(comment: str = "drawbridge index") -> tuple[str, str]:
+def generate_keypair(comment: str = "moatgate index") -> tuple[str, str]:
     """A real minisign key pair: (public key file text, UNENCRYPTED minisign secret key file text)."""
     seed = os.urandom(32)
     key_id = os.urandom(8)
@@ -173,7 +173,7 @@ def encrypt_secret(text: str, password: str, opslimit: int = OPSLIMIT_SENSITIVE,
 def _secret(text: str, password=None) -> tuple[bytes, bytes]:
     """(key_id, ed25519 seed) from a secret key file text. `password`: a str or a zero-argument callable."""
     _, raw = _payload(text, "secret key")
-    if len(raw) == 42 and raw[:2] == b"Ed":  # drawbridge TEST key format
+    if len(raw) == 42 and raw[:2] == b"Ed":  # moatgate TEST key format
         return raw[2:10], raw[10:42]
     if len(raw) == 158 and raw[:2] == b"Ed" and raw[4:6] == b"B2":
         keynum = raw[54:158]

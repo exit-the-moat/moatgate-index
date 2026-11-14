@@ -2,14 +2,15 @@
 
     python tools/encrypt_secret_key.py [--key <unencrypted key>] [--out <encrypted key>]
 
-Defaults: %USERPROFILE%\\.drawbridge\\index-signing\\drawbridge-index.key -> ...\\drawbridge-index.key.enc
+Defaults: %USERPROFILE%\\.moatgate\\index-signing\\moatgate-index.key -> ...\\moatgate-index.key.enc
+(falls back to the old %USERPROFILE%\\.drawbridge\\index-signing\\drawbridge-index.key if the new one doesn't exist)
 
 - The passphrase is read with getpass, twice. It is never taken from an argument or an environment variable and
   never printed or logged.
 - The output is a standard minisign encrypted secret key (kdf "Sc", minisign's default scrypt cost: about 1 GiB of RAM
   and a few seconds per use), so `minisign -S -s <file>` can use it too.
 - Before anything is deleted, the new file is read back, decrypted in memory with the passphrase, and its public key
-  must equal keys/drawbridge-index.pub (and the .pub next to the key, if present). Only then does the tool offer to
+  must equal keys/moatgate-index.pub (and the .pub next to the key, if present). Only then does the tool offer to
   delete the unencrypted key (overwritten with random bytes first).
 """
 
@@ -25,7 +26,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import minisign_py as minisign  # noqa: E402
 
-DEFAULT_DIR = Path(os.environ.get("USERPROFILE") or Path.home()) / ".drawbridge" / "index-signing"
+_HOME = Path(os.environ.get("USERPROFILE") or Path.home())
+DEFAULT_DIR = _HOME / ".moatgate" / "index-signing"
+OLD_DIR = _HOME / ".drawbridge" / "index-signing"   # before the rename to Moatgate; still found for now
+
+
+def default_key() -> Path:
+    new = DEFAULT_DIR / "moatgate-index.key"
+    old = OLD_DIR / "drawbridge-index.key"
+    return new if new.exists() or not old.exists() else old
 MIN_LEN = 12
 
 
@@ -40,9 +49,9 @@ def wipe(path: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--key", type=Path, default=DEFAULT_DIR / "drawbridge-index.key")
+    ap.add_argument("--key", type=Path, default=default_key())
     ap.add_argument("--out", type=Path, default=None)
-    ap.add_argument("--pub", type=Path, default=HERE.parent / "keys" / "drawbridge-index.pub")
+    ap.add_argument("--pub", type=Path, default=HERE.parent / "keys" / "moatgate-index.pub")
     a = ap.parse_args()
     out = a.out or a.key.with_name(a.key.name + ".enc")
 

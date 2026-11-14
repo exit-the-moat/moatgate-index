@@ -2,7 +2,7 @@ id: whisper
 name: Whisper large-v3 (faster-whisper, CPU)
 summary: Speech to text on the host CPU; no card
 modality: stt
-repo: https://github.com/exit-the-moat/drawbridge-plugin-whisper
+repo: https://github.com/exit-the-moat/moatgate-plugin-whisper
 maintainer: exit-the-moat
 trust: official
 code_licence: Apache-2.0
@@ -13,11 +13,11 @@ models:
 releases:
 - version: 1.0.0
   tag: v1.0.0
-  commit: c5d7d86667de42a1a24f8e77339ca1095e68cbad
-  tree_sha256: 72757d824d719652db2f06c56bac4dea5ebd236484b7ddfc282f80221e33c907
-  manifest_sha256: c4fd15cb170a25e5d08a9fe3df858eb68fe2330c347b794b4fc6525fc283ee11
+  commit: 2c5e6757f7c95a5726befc46499e8581f6a495fd
+  tree_sha256: 7d594491611b9e034d430866d6c67dc9a364ab91c87d7eb8f42ffb8039d04a52
+  manifest_sha256: 8a2081bbaa3681cf64c4c2ef1cd12b438778da829646cf0407999bbdbc3138e4
   plugin_api: 1
-  drawbridge: '>=0.1, <0.5'
+  moatgate: '>=0.1, <0.5'
   runtime: none
   boards: []
   topologies:
@@ -26,4 +26,4 @@ releases:
     host_ram_gb: unmeasured
   artifacts: []
   yanked: false
-  notes: pinned to a local commit of the plugin repo; not published yet
+  notes: pinned to a commit of the private plugin repo; not published yet

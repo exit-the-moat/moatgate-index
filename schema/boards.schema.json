@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/exit-the-moat/drawbridge-index/schema/boards.schema.json",
+  "$id": "https://github.com/exit-the-moat/moatgate-index/schema/boards.schema.json",
   "title": "Board facts for the fit check (boards.yaml)",
   "type": "object",
   "additionalProperties": false,

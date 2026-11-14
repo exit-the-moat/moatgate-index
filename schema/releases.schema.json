@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/exit-the-moat/drawbridge-index/schema/releases.schema.json",
-  "title": "Drawbridge releases (releases.yaml)",
+  "$id": "https://github.com/exit-the-moat/moatgate-index/schema/releases.schema.json",
+  "title": "Moatgate releases (releases.yaml)",
   "type": "object",
   "additionalProperties": false,
   "required": ["releases"],

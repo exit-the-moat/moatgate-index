@@ -18,4 +18,4 @@ jobs:
       - name: Check releases (clone each pinned commit, recompute the tree hash)
         run: python tools/index_tools.py check-releases
       - name: Verify the committed index signature (real key)
-        run: python tools/index_tools.py verify . --key keys/drawbridge-index.pub
+        run: python tools/index_tools.py verify . --key keys/moatgate-index.pub

@@ -2,7 +2,7 @@ id: drama3
 name: Drama 3 TTS (built with Fish Audio)
 summary: Text to speech on one p150a; the model's own voice or a consented voice reference
 modality: tts
-repo: https://github.com/exit-the-moat/drawbridge-plugin-drama3
+repo: https://github.com/exit-the-moat/moatgate-plugin-drama3
 maintainer: exit-the-moat
 trust: official
 code_licence: Apache-2.0
@@ -13,11 +13,11 @@ models:
 releases:
 - version: 1.0.0
   tag: v1.0.0
-  commit: c4807af090f13167df16a0fffdb4652c4bde3ad6
-  tree_sha256: 45d3f5b86393bb007342160e2c705cd07d27f3bc981f34c3095061c79bce6028
-  manifest_sha256: 6f720fd080bde28a0fc8a6becbe421c947e5b001ef7e2a7a614bd8d7a4c42a5e
+  commit: a922be82b9967fc0e0506e9037705b91ec36735d
+  tree_sha256: 38ea989e84a07134d6e7f01acc3d5ff09aa2fdbaf4b62d68f170c10fc4acb17f
+  manifest_sha256: a8044752ad5eebe3493dbfa185d5462a1f939d8a4906bd157d5cf8ed617b20a9
   plugin_api: 1
-  drawbridge: '>=0.1, <0.5'
+  moatgate: '>=0.1, <0.5'
   runtime: runtime:tt-metal-70222e90-drama3
   firmware: '>=19.15.0'
   tt_kmd: '>=2.11.0'
@@ -30,4 +30,4 @@ releases:
     host_ram_gb: unmeasured
   artifacts: []
   yanked: false
-  notes: pinned to a local commit of the plugin repo; not published yet
+  notes: pinned to a commit of the private plugin repo; not published yet

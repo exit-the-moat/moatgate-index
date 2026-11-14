@@ -17,7 +17,7 @@ Check it yourself: `minisign -Vm index.json -P RWTUTe8EMb1rs1NHV8LdaNCETtKMT5Xqp
 
 The secret key is kept by the maintainer outside every repository, encrypted with a passphrase in minisign's own
 format (scrypt). `tools/encrypt_secret_key.py` does that encryption (passphrase via getpass, checked by decrypting
-the result before it offers to delete the unencrypted key); `tools/index_tools.py sign` asks for the passphrase. A key
+the result before it offers to delete the unencrypted key); `tools/index_tools.py sign` asks for the passphrase. `tools/decrypt_secret_key.py` restores the plain key from the encrypted one (getpass, checked against the public key, never overwrites without `--force`). A key
 rotation needs a Moatgate release that carries both keys for a while.
 
 ## Layout

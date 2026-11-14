@@ -173,6 +173,20 @@ def encrypt_secret(text: str, password: str, opslimit: int = OPSLIMIT_SENSITIVE,
     return "untrusted comment: minisign encrypted secret key\n" + base64.b64encode(out).decode() + "\n"
 
 
+def decrypt_secret(text: str, password: str) -> str:
+    """Encrypted minisign secret key text -> the unencrypted minisign secret key text (kdf none, zero salt/limits, the
+    same bytes `generate_keypair` writes). Raises MinisignError on a wrong passphrase (checksum mismatch)."""
+    _, raw = _payload(text, "secret key")
+    if len(raw) != 158 or raw[:2] != b"Ed" or raw[2:4] != KDF_SCRYPT or raw[4:6] != b"B2":
+        raise MinisignError("not an encrypted minisign secret key")
+    ops, mem = int.from_bytes(raw[38:46], "little"), int.from_bytes(raw[46:54], "little")
+    keynum = bytes(a ^ b for a, b in zip(raw[54:158], _stream(password, raw[6:38], ops, mem)))
+    if hashlib.blake2b(b"Ed" + keynum[:72], digest_size=32).digest() != keynum[72:]:
+        raise MinisignError("wrong passphrase or damaged secret key (checksum mismatch)")
+    out = b"Ed" + KDF_NONE + b"B2" + bytes(32) + bytes(8) + bytes(8) + keynum
+    return "untrusted comment: minisign secret key (unencrypted)\n" + base64.b64encode(out).decode() + "\n"
+
+
 def _secret(text: str, password=None) -> tuple[bytes, bytes]:
     """(key_id, ed25519 seed) from a secret key file text. `password`: a str or a zero-argument callable."""
     _, raw = _payload(text, "secret key")

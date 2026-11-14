@@ -76,3 +76,11 @@ def test_encrypt_real_default_parameters():
     assert minisign_py.public_key_of(enc, "a real passphrase").key_id == k.key_id
     sig = minisign_py.sign(b"x", enc, "tc", password=lambda: "a real passphrase")
     assert minisign_py.verify(b"x", sig, [k]) == "tc"
+
+
+def test_decrypt_secret_restores_original_bytes():
+    pub, sec = minisign_py.generate_keypair("t")
+    enc = minisign_py.encrypt_secret(sec, "pw for test", opslimit=524288, memlimit=16777216)
+    assert minisign_py.decrypt_secret(enc, "pw for test") == sec
+    with pytest.raises(minisign_py.MinisignError, match="wrong passphrase"):
+        minisign_py.decrypt_secret(enc, "nope")

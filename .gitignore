@@ -12,3 +12,4 @@ src/drawbridge/static/
 .pip.log
 *.log
 .env
+data/

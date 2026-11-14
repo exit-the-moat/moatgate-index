@@ -163,6 +163,16 @@ def check_releases(root: Path = ROOT) -> list[str]:
     return msgs
 
 
+def default_signing_key() -> Path:
+    """Plain key first (the maintainer keeps it locally), then the encrypted one; new folder first, then the old one."""
+    home = Path(os.environ.get("USERPROFILE") or Path.home())
+    cands = [home / ".moatgate/index-signing/moatgate-index.key", home / ".drawbridge/index-signing/drawbridge-index.key"]
+    for c in cands + [c.with_name(c.name + ".enc") for c in cands]:
+        if c.is_file():
+            return c
+    raise SystemExit("no signing key found; pass --key")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -179,7 +189,7 @@ def main() -> None:
     v.add_argument("--key", required=True, action="append")
     s = sub.add_parser("sign")
     s.add_argument("dir")
-    s.add_argument("--key", required=True)
+    s.add_argument("--key", default=None, help="default: the plain key if present, else the .enc, in ~/.moatgate (then ~/.drawbridge)")
     a = ap.parse_args()
     if a.cmd == "validate":
         errs = validate()
@@ -203,6 +213,9 @@ def main() -> None:
         d = Path(a.dir)
         tc = f"moatgate-index {datetime.date.today().isoformat()} file:index.json"
         import getpass
+        if not a.key:
+            a.key = str(default_signing_key())
+            print("using key:", a.key)
         sec = Path(a.key).read_text()
         ask = (lambda: getpass.getpass(f"Passphrase for {a.key}: ")) if minisign.is_encrypted(sec) else None
         sig = minisign.sign((d / "index.json").read_bytes(), sec, tc, password=ask)

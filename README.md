@@ -52,7 +52,7 @@ Open a PR. After review and merge, the maintainer rebuilds and signs:
 
 ```sh
 python tools/index_tools.py build --out .
-python tools/index_tools.py sign . --key <secret key>          # or: minisign -S -s <key> -m index.json
+python tools/index_tools.py sign .     # plain key if present, else the .enc (asks for the passphrase)
 python tools/index_tools.py verify . --key keys/moatgate-index.pub
 ```
 

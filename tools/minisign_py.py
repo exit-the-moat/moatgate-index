@@ -145,9 +145,12 @@ def _scrypt_params(opslimit: int, memlimit: int) -> tuple[int, int, int]:
 
 
 def _stream(password: str, salt: bytes, opslimit: int, memlimit: int) -> bytes:
+    """scrypt(passphrase, salt, N, r, p) -> 104 bytes. Uses `cryptography`'s Scrypt: hashlib.scrypt's maxmem is a C
+    long, which is 32-bit on Windows and can't express the ~1 GiB minisign's default parameters need."""
+    from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
+
     n, r, p = _scrypt_params(opslimit, memlimit)
-    return hashlib.scrypt(password.encode("utf-8"), salt=salt, n=n, r=r, p=p, dklen=104,
-                          maxmem=128 * r * n * p + 128 * r * (n + p + 2) + (64 << 20))
+    return Scrypt(salt=salt, length=104, n=n, r=r, p=p).derive(password.encode("utf-8"))
 
 
 def is_encrypted(text: str) -> bool:

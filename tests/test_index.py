@@ -66,3 +66,13 @@ def test_encrypt_tool_flow(tmp_path, monkeypatch):
     assert minisign_py.is_encrypted(enc) and (tmp_path / "k.key").exists()
     assert minisign_py.public_key_of(enc, "a long passphrase").key_id == minisign_py.load_public_key(pub).key_id
     assert "a long passphrase" not in enc
+
+
+def test_encrypt_real_default_parameters():
+    """The exact parameters encrypt_secret_key.py uses (minisign defaults, ~1 GiB scrypt), as on Sebastian's machine."""
+    pub, sec = minisign_py.generate_keypair("t")
+    enc = minisign_py.encrypt_secret(sec, "a real passphrase")
+    k = minisign_py.load_public_key(pub)
+    assert minisign_py.public_key_of(enc, "a real passphrase").key_id == k.key_id
+    sig = minisign_py.sign(b"x", enc, "tc", password=lambda: "a real passphrase")
+    assert minisign_py.verify(b"x", sig, [k]) == "tc"

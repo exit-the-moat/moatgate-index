@@ -1,0 +1,44 @@
+id: qwen38-27b
+name: Qwen 3.8 27B (DFlash2)
+summary: Lossless speculative decoding (DFlash2) on 1 or 2 Tenstorrent p150a
+modality: chat
+repo: https://github.com/exit-the-moat/drawbridge-plugin-qwen38-27b
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: Qwen/Qwen3.8-27B
+  licence: Apache-2.0
+  size_gb: 54
+- repo: z-lab/Qwen3.8-27B-DFlash2
+  licence: see model card
+  size_gb: 3.6
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: 520184ee84309fa19e4b26a8c6a3e2e6265cf876
+  tree_sha256: e3b519f6729425e93f90449ce49b1ca241796fda69d652ccda80c0b6db4e399b
+  manifest_sha256: 5a1e175305376898dadaa532625d8f8193eaa5a603401d5439d9e60c0810424b
+  plugin_api: 1
+  drawbridge: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    2card: 23
+    1card: 23
+  topologies:
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
+  notes: pinned to a local commit of the plugin repo; not published yet

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/exit-the-moat/drawbridge-index/schema/plugin.schema.json",
+  "title": "Drawbridge index: one plugin (plugins/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "summary", "modality", "repo", "maintainer", "trust", "code_licence", "models", "releases"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$"},
+    "name": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "modality": {"enum": ["chat", "tts", "stt", "image", "video", "embed", "rerank", "classify", "other"]},
+    "repo": {"type": "string", "pattern": "^https://"},
+    "maintainer": {"type": "string"},
+    "trust": {"enum": ["official", "community", "experimental"]},
+    "code_licence": {"type": "string"},
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo", "licence"],
+        "properties": {
+          "repo": {"type": "string"},
+          "licence": {"type": "string"},
+          "size_gb": {"$ref": "#/$defs/measured"},
+          "restrictions": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "releases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/release"}}
+  },
+  "$defs": {
+    "measured": {"oneOf": [{"type": "number", "minimum": 0}, {"const": "unmeasured"}]},
+    "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "topology": {
+      "type": "object",
+      "required": ["name", "cards"],
+      "properties": {
+        "name": {"type": "string"},
+        "cards": {"type": "integer", "minimum": 0},
+        "links": {"enum": ["required", "none"]},
+        "card_dram_gb": {"$ref": "#/$defs/measured"},
+        "host_ram_gb": {"$ref": "#/$defs/measured"},
+        "results": {"type": "string", "description": "URL of the result files behind the numbers"}
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "tag", "commit", "tree_sha256", "manifest_sha256", "plugin_api", "drawbridge",
+                   "runtime", "topologies"],
+      "properties": {
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$"},
+        "tag": {"type": "string"},
+        "commit": {"$ref": "#/$defs/sha1"},
+        "tree_sha256": {"$ref": "#/$defs/sha256"},
+        "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "plugin_api": {"type": "integer", "minimum": 0},
+        "drawbridge": {"type": "string"},
+        "runtime": {"type": "string"},
+        "firmware": {"type": "string"},
+        "tt_kmd": {"type": "string"},
+        "boards": {"type": "array", "items": {"type": "string"}},
+        "cache_gb": {"type": "object", "additionalProperties": {"$ref": "#/$defs/measured"}},
+        "topologies": {"type": "array", "items": {"$ref": "#/$defs/topology"}},
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["runtime", "arch", "url", "sha256", "signature"],
+            "properties": {"runtime": {"type": "string"}, "arch": {"type": "string"}, "url": {"type": "string"},
+                           "sha256": {"$ref": "#/$defs/sha256"}, "signature": {"type": "string"}}
+          }
+        },
+        "yanked": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

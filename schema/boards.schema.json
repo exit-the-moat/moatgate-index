@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/exit-the-moat/drawbridge-index/schema/boards.schema.json",
+  "title": "Board facts for the fit check (boards.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["boards"],
+  "properties": {
+    "boards": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["usable_dram_gb", "source"],
+        "properties": {
+          "usable_dram_gb": {"oneOf": [{"type": "number"}, {"const": "unmeasured"}]},
+          "arch": {"type": "string"},
+          "source": {"type": "string", "description": "where the number comes from (no number without a source)"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

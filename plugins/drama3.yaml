@@ -1,0 +1,33 @@
+id: drama3
+name: Drama 3 TTS (built with Fish Audio)
+summary: Text to speech on one p150a; the model's own voice or a consented voice reference
+modality: tts
+repo: https://github.com/exit-the-moat/drawbridge-plugin-drama3
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: exit-the-moat/drama-3-exit-the-moat-tenstorrent-p150
+  licence: Fish Audio licence (see the model card)
+  size_gb: unmeasured
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: c4807af090f13167df16a0fffdb4652c4bde3ad6
+  tree_sha256: 45d3f5b86393bb007342160e2c705cd07d27f3bc981f34c3095061c79bce6028
+  manifest_sha256: 6f720fd080bde28a0fc8a6becbe421c947e5b001ef7e2a7a614bd8d7a4c42a5e
+  plugin_api: 1
+  drawbridge: '>=0.1, <0.5'
+  runtime: runtime:tt-metal-70222e90-drama3
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  topologies:
+  - name: card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
+  notes: pinned to a local commit of the plugin repo; not published yet

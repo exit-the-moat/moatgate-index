@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema cryptography pytest
+      - name: Schema and consistency checks
+        run: python tools/index_tools.py validate
+      - name: Tool tests
+        run: pytest -q tests
+      - name: Build index.json
+        run: python tools/index_tools.py build --out build/
+      - name: Check releases (clone each pinned commit, recompute the tree hash)
+        run: python tools/index_tools.py check-releases
+      - name: Verify the signed index, if one is committed
+        run: |
+          if [ -f index.json.minisig ] && [ -f keys/drawbridge-index.pub ]; then
+            python tools/index_tools.py verify . --key keys/drawbridge-index.pub
+          else
+            echo "no signed index committed yet (the maintainer signs offline)"
+          fi

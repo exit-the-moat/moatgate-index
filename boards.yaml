@@ -1,0 +1,7 @@
+# Board facts the fit check needs. No number without a source; "unmeasured" is allowed.
+boards:
+  p150a:
+    arch: blackhole
+    usable_dram_gb: 33.9
+    source: "measured, Episode 0 (exit-the-moat/tenstorrent)"
+    notes: "4 direct links between two cards with two QSFP-DD cables (cluster type P150_X2)"

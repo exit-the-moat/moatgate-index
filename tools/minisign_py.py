@@ -6,8 +6,10 @@ Formats (https://jedisct1.github.io/minisign/):
   base64(global_sig[64]); ``ED`` signs BLAKE2b-512(file) (the default since minisign 0.10), legacy ``Ed`` signs the
   file itself; the global signature covers sig[64] + the trusted comment text.
 
-The real index key is made with the minisign CLI and stays offline with the maintainer. ``sign()`` exists for tests
-and CI fixtures only; it reads an unencrypted TEST key (``Ed`` | key_id | seed[32]), never a real minisign secret key.
+``generate_keypair()`` writes a real minisign key pair (secret key UNENCRYPTED, kdf "none", as `minisign -G -W` does;
+encrypt it later with `minisign -C`). ``sign()`` reads either that format or the unencrypted TEST key format
+(``Ed`` | key_id | seed[32]) used by the tests. Encrypted (scrypt) minisign secret keys are not supported here: sign
+those with the minisign CLI.
 """
 
 from __future__ import annotations
@@ -19,6 +21,9 @@ from dataclasses import dataclass
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+
+
+KDF_NONE = bytes(2)  # minisign secret key without a passphrase
 
 
 class MinisignError(Exception):
@@ -95,17 +100,43 @@ def generate_test_keypair(comment: str = "TEST ONLY drawbridge index key") -> tu
     return pub, sec
 
 
-def sign(data: bytes, test_secret_text: str, trusted_comment: str = "", prehash: bool = True) -> str:
-    _, raw = _payload(test_secret_text, "test secret key")
-    if len(raw) != 42 or raw[:2] != b"Ed":
-        raise MinisignError("not a drawbridge TEST secret key")
-    key_id, seed = raw[2:10], raw[10:42]
+def generate_keypair(comment: str = "drawbridge index") -> tuple[str, str]:
+    """A real minisign key pair: (public key file text, UNENCRYPTED minisign secret key file text)."""
+    seed = os.urandom(32)
+    key_id = os.urandom(8)
+    sk = Ed25519PrivateKey.from_private_bytes(seed)
+    pk = sk.public_key().public_bytes_raw()
+    sk64 = seed + pk
+    chk = hashlib.blake2b(b"Ed" + key_id + sk64, digest_size=32).digest()
+    raw = b"Ed" + KDF_NONE + b"B2" + bytes(32) + bytes(8) + bytes(8) + key_id + sk64 + chk
+    kid = key_id[::-1].hex().upper()
+    pub = f"untrusted comment: minisign public key {kid} ({comment})\n" + base64.b64encode(b"Ed" + key_id + pk).decode() + "\n"
+    sec = "untrusted comment: minisign secret key (unencrypted)\n" + base64.b64encode(raw).decode() + "\n"
+    return pub, sec
+
+
+def _secret(text: str) -> tuple[bytes, bytes]:
+    _, raw = _payload(text, "secret key")
+    if len(raw) == 42 and raw[:2] == b"Ed":  # drawbridge TEST key format
+        return raw[2:10], raw[10:42]
+    if len(raw) == 158 and raw[:2] == b"Ed" and raw[4:6] == b"B2":
+        if raw[2:4] != KDF_NONE:
+            raise MinisignError("encrypted minisign secret key: sign with the minisign CLI")
+        key_id, sk64, chk = raw[54:62], raw[62:126], raw[126:158]
+        if hashlib.blake2b(b"Ed" + key_id + sk64, digest_size=32).digest() != chk:
+            raise MinisignError("secret key checksum mismatch")
+        return key_id, sk64[:32]
+    raise MinisignError("unsupported secret key format")
+
+
+def sign(data: bytes, secret_text: str, trusted_comment: str = "", prehash: bool = True) -> str:
+    key_id, seed = _secret(secret_text)
     sk = Ed25519PrivateKey.from_private_bytes(seed)
     msg = hashlib.blake2b(data, digest_size=64).digest() if prehash else data
     sig = sk.sign(msg)
     trusted = trusted_comment or "timestamp:0"
     gsig = sk.sign(sig + trusted.encode())
     alg = b"ED" if prehash else b"Ed"
-    return ("untrusted comment: signature from drawbridge TEST key\n"
+    return ("untrusted comment: signature from minisign secret key\n"
             + base64.b64encode(alg + key_id + sig).decode() + "\n"
             + f"trusted comment: {trusted}\n" + base64.b64encode(gsig).decode() + "\n")

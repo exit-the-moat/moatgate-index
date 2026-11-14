@@ -5,10 +5,10 @@
     python tools/index_tools.py build --out build/            # index.json from plugins/, boards.yaml, releases.yaml
     python tools/index_tools.py check-releases                # clone each release, compare commit + tree hash
     python tools/index_tools.py verify <dir> --key <pubkey>   # minisign signature of <dir>/index.json
-    python tools/index_tools.py sign-test <dir> --key tests/keys/test-index.key   # TEST key only
+    python tools/index_tools.py sign <dir> --key <secret key>   # unencrypted minisign key or the TEST key
 
-The real index is signed by the maintainer with the minisign CLI, offline:
-    minisign -S -s <secret key> -m build/index.json -t "drawbridge-index <date>"
+The real index key's secret half stays outside every repo (maintainer only). With an encrypted key use the CLI:
+    minisign -S -s <secret key> -m index.json -t "drawbridge-index <date>"
 
 Tree hash (same definition as Drawbridge's ``store/fetch.py``): sha256 over the sorted lines
 ``<path>\\0<sha256 of the blob bytes>\\n`` for every file in the commit.
@@ -172,7 +172,7 @@ def main() -> None:
     v = sub.add_parser("verify")
     v.add_argument("dir")
     v.add_argument("--key", required=True, action="append")
-    s = sub.add_parser("sign-test")
+    s = sub.add_parser("sign")
     s.add_argument("dir")
     s.add_argument("--key", required=True)
     a = ap.parse_args()
@@ -193,13 +193,13 @@ def main() -> None:
         keys = [minisign.load_public_key(Path(k).read_text()) for k in a.key]
         print("OK, trusted comment:", minisign.verify((d / "index.json").read_bytes(),
                                                       (d / "index.json.minisig").read_text(), keys))
-    elif a.cmd == "sign-test":
+    elif a.cmd == "sign":
+        import datetime
         d = Path(a.dir)
-        sig = minisign.sign((d / "index.json").read_bytes(), Path(a.key).read_text(),
-                            "TEST SIGNATURE - not the real index key")
-        (d / "index.json.minisig").write_text(sig)
-        print("signed with the TEST key:", d / "index.json.minisig")
-
+        tc = f"drawbridge-index {datetime.date.today().isoformat()} file:index.json"
+        sig = minisign.sign((d / "index.json").read_bytes(), Path(a.key).read_text(), tc)
+        (d / "index.json.minisig").write_bytes(sig.encode())
+        print("signed:", d / "index.json.minisig")
 
 if __name__ == "__main__":
     main()

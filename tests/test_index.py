@@ -39,7 +39,9 @@ def test_schema_rejects_bad_entry(tmp_path):
     assert any("trust" in e for e in errs) and any("repo" in e for e in errs) and any("commit" in e for e in errs)
 
 
-def test_example_index_verifies():
-    ex = ROOT / "examples" / "local"
-    pub = minisign_py.load_public_key((ex / "test-index.pub").read_text())
-    minisign_py.verify((ex / "index.json").read_bytes(), (ex / "index.json.minisig").read_text(), [pub])
+def test_signed_index_verifies_and_is_current():
+    """The committed index.json is signed with the real key and matches what `build` produces from the sources."""
+    pub = minisign_py.load_public_key((ROOT / "keys" / "drawbridge-index.pub").read_text())
+    raw = (ROOT / "index.json").read_bytes()
+    minisign_py.verify(raw, (ROOT / "index.json.minisig").read_text(), [pub])
+    assert json.loads(raw) == json.loads((index_tools.build(ROOT, ROOT / "build")).read_bytes())

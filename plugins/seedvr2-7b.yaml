@@ -1,0 +1,41 @@
+id: seedvr2-7b
+name: SeedVR2-7B (Video Super-Resolution)
+summary: One-step diffusion video super-resolution (768p -> 1080p, 46.2 dB vs CPU) on 1 or 2 p150a
+modality: video
+repo: https://github.com/exit-the-moat/moatgate-plugin-seedvr2-7b
+maintainer: exit-the-moat
+trust: experimental
+code_licence: Apache-2.0
+models:
+- repo: ByteDance-Seed/SeedVR2-7B
+  licence: Apache-2.0
+  size_gb: 34.0
+- repo: ByteDance-Seed/SeedVR2-3B
+  licence: Apache-2.0
+  size_gb: 0.01
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: c5512e327b67a354c87ff0d2a158ad62e5a7dfbe
+  tree_sha256: 044a079b23293988f50c3b23e8b4b0e18a052b143e7241fd5dd31b5301cfa897
+  manifest_sha256: 317a86d92c261fc172b38d0e145f98342b4891b0808af600ddf57c3aabf95869
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
+  notes: local/private plugin; do not publish before its episode is out

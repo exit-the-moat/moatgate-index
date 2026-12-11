@@ -1,0 +1,42 @@
+id: inkling2-mini
+name: Inkling-2-Mini (DSpark)
+summary: 26.4B looped MoE (3.4B active, bsfp4 experts, up to 1M context) on 1, 2 or 4 Tenstorrent p150a
+modality: chat
+repo: https://github.com/exit-the-moat/moatgate-plugin-inkling2-mini
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: thinkingmachines/Inkling-2-Mini
+  licence: Apache-2.0
+  size_gb: 20.1
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: 7646fa585880711647423c21a869519a6a5e128d
+  tree_sha256: 57c49a0a15bb39d2b5ef63f08d5692246108152f7af1076426c7937bb7cf6304
+  manifest_sha256: 3964b7125d943c7a2b61598315069ab966918d2312b2d56f141028defca15b29
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: runtime:tt-metal-70222e90-drama3
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

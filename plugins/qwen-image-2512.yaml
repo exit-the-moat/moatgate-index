@@ -1,0 +1,59 @@
+id: qwen-image-2512
+name: Qwen-Image-2512 & Edit-2511
+summary: Full-HD text-to-image (2512) and reference image editing (Edit-2511) on 1, 2 or 4 Tenstorrent p150a
+modality: image
+repo: https://github.com/exit-the-moat/moatgate-plugin-qwen-image-2512
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: Qwen/Qwen-Image-2512
+  licence: Apache-2.0
+  size_gb: 54
+- repo: Qwen/Qwen-Image-Edit-2511
+  licence: Apache-2.0
+  size_gb: unmeasured
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: 88dfaa8c721b2d8fed749a22c98d89d19f266f47
+  tree_sha256: 65455b02354e8c43988e1bae26d4bb7db1f4ac9b96dfece07fbba7b7a0441c6a
+  manifest_sha256: 7bb40e4a7b75c90b3dc687b220eae852fe9e276d14a4ab542b0895807b0c5400
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    1card: 28
+    2card-split: 29
+    4card-cfg2tp2: 29
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card-split
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-cfg2tp2
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card-edit
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-edit
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

@@ -1,0 +1,47 @@
+id: minimax-music3
+name: MiniMax-Music3 (Full Songs)
+summary: 11B full-song music & vocal generation (32 kHz stereo, up to 5 min) on 1, 2, 3 or 4 p150a
+modality: music
+repo: https://github.com/exit-the-moat/moatgate-plugin-minimax-music3
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: MiniMaxAI/MiniMax-Music3
+  licence: MiniMax-Music3 Community License
+  size_gb: 57.35
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: dbf756f2cf7d7d2e5bac9afd5d21abf529afd2aa
+  tree_sha256: 3c543f6f23e86ab1331947850dac07c7106e8f7bf8b59e0d35c77d3ddc7123fd
+  manifest_sha256: d2b99e82c720b93e16d226203d58babb27a4d44ad22f8cfe22c0d26367b7080b
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: runtime:tt-metal-70222e90-drama3
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card-pipe
+    cards: 2
+    links: none
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 3card-tp2
+    cards: 3
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-tp3
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

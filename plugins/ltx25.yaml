@@ -1,0 +1,47 @@
+id: ltx25
+name: LTX-2.5 Distilled (Video + Audio)
+summary: 22B audio-video transformer (T2V, I2V, stereo 48 kHz audio) on 2 or 4 Tenstorrent p150a
+modality: video
+repo: https://github.com/exit-the-moat/moatgate-plugin-ltx25
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: Lightricks/LTX-2.5
+  licence: LTX-2.x Community License
+  size_gb: unmeasured
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: 2ce2da6eae9f86eece4d13766b0f61020606e842
+  tree_sha256: 266297356593b30787984c1e55b156ce4f5b03547c4b601faa60bef4ad7a3667
+  manifest_sha256: 57fa1ab2a734f286f875b628b03690c65d985848288137ffd648f4ea4ba36b93
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    2card: 30
+    4card-tp4: unmeasured
+    4card-2x2: unmeasured
+  topologies:
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-tp4
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-2x2
+    cards: 4
+    links: required
+    card_dram_gb: 24.9
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

@@ -42,3 +42,36 @@ releases:
   artifacts: []
   yanked: false
   notes: pinned to a commit of the private plugin repo; not published yet
+- version: 1.1.0
+  tag: v1.1.0
+  commit: 5f809a16a8f19446564bd9b79d101a657d66c36f
+  tree_sha256: 5f5a35cecf06820c1f04eb825ccefc711d34dcf33d7d8af40d88bcaa3ad7a903
+  manifest_sha256: 481cbcaa1ada1accc93536e9b38828e03cb02413d5a981e479659b3a0400feb5
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    4card: unmeasured
+    2card: 23
+    1card: 23
+  topologies:
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

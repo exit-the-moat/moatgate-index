@@ -47,6 +47,320 @@
       ]
     },
     {
+      "id": "inkling2-mini",
+      "name": "Inkling-2-Mini (DSpark)",
+      "summary": "26.4B looped MoE (3.4B active, bsfp4 experts, up to 1M context) on 1, 2 or 4 Tenstorrent p150a",
+      "modality": "chat",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-inkling2-mini",
+      "maintainer": "exit-the-moat",
+      "trust": "official",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "thinkingmachines/Inkling-2-Mini",
+          "licence": "Apache-2.0",
+          "size_gb": 20.1
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "7646fa585880711647423c21a869519a6a5e128d",
+          "tree_sha256": "57c49a0a15bb39d2b5ef63f08d5692246108152f7af1076426c7937bb7cf6304",
+          "manifest_sha256": "3964b7125d943c7a2b61598315069ab966918d2312b2d56f141028defca15b29",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "runtime:tt-metal-70222e90-drama3",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "ltx25",
+      "name": "LTX-2.5 Distilled (Video + Audio)",
+      "summary": "22B audio-video transformer (T2V, I2V, stereo 48 kHz audio) on 2 or 4 Tenstorrent p150a",
+      "modality": "video",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-ltx25",
+      "maintainer": "exit-the-moat",
+      "trust": "official",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "Lightricks/LTX-2.5",
+          "licence": "LTX-2.x Community License",
+          "size_gb": "unmeasured"
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "2ce2da6eae9f86eece4d13766b0f61020606e842",
+          "tree_sha256": "266297356593b30787984c1e55b156ce4f5b03547c4b601faa60bef4ad7a3667",
+          "manifest_sha256": "57fa1ab2a734f286f875b628b03690c65d985848288137ffd648f4ea4ba36b93",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "2card": 30,
+            "4card-tp4": "unmeasured",
+            "4card-2x2": "unmeasured"
+          },
+          "topologies": [
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-tp4",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-2x2",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 24.9,
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "minimax-music3",
+      "name": "MiniMax-Music3 (Full Songs)",
+      "summary": "11B full-song music & vocal generation (32 kHz stereo, up to 5 min) on 1, 2, 3 or 4 p150a",
+      "modality": "music",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-minimax-music3",
+      "maintainer": "exit-the-moat",
+      "trust": "official",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "MiniMaxAI/MiniMax-Music3",
+          "licence": "MiniMax-Music3 Community License",
+          "size_gb": 57.35
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "dbf756f2cf7d7d2e5bac9afd5d21abf529afd2aa",
+          "tree_sha256": "3c543f6f23e86ab1331947850dac07c7106e8f7bf8b59e0d35c77d3ddc7123fd",
+          "manifest_sha256": "d2b99e82c720b93e16d226203d58babb27a4d44ad22f8cfe22c0d26367b7080b",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "runtime:tt-metal-70222e90-drama3",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-pipe",
+              "cards": 2,
+              "links": "none",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "3card-tp2",
+              "cards": 3,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-tp3",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-21",
+      "name": "Qwen-Image 2.1",
+      "summary": "7.1B single-stream DiT text-to-image on one Tenstorrent p150a (104.6 FHD images/h)",
+      "modality": "image",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-qwen-image-21",
+      "maintainer": "exit-the-moat",
+      "trust": "experimental",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "Qwen/Qwen-Image-2.1",
+          "licence": "Qwen Research License",
+          "size_gb": 33.1
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "63d04d892acbf3bf9a50cf471e3d1a7635915344",
+          "tree_sha256": "503102fdccba4902aa0d60c5397f832679615ae4f05f38ccdfb96c0a97c5b98d",
+          "manifest_sha256": "5c97cd24cd322d12d881ba083cf2cd3d46324cc5e0f0194ba0334dfd82c49acd",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false,
+          "notes": "local/private plugin; do not publish before its episode is out"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-2512",
+      "name": "Qwen-Image-2512 & Edit-2511",
+      "summary": "Full-HD text-to-image (2512) and reference image editing (Edit-2511) on 1, 2 or 4 Tenstorrent p150a",
+      "modality": "image",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-qwen-image-2512",
+      "maintainer": "exit-the-moat",
+      "trust": "official",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "Qwen/Qwen-Image-2512",
+          "licence": "Apache-2.0",
+          "size_gb": 54
+        },
+        {
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "licence": "Apache-2.0",
+          "size_gb": "unmeasured"
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "88dfaa8c721b2d8fed749a22c98d89d19f266f47",
+          "tree_sha256": "65455b02354e8c43988e1bae26d4bb7db1f4ac9b96dfece07fbba7b7a0441c6a",
+          "manifest_sha256": "7bb40e4a7b75c90b3dc687b220eae852fe9e276d14a4ab542b0895807b0c5400",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "1card": 28,
+            "2card-split": 29,
+            "4card-cfg2tp2": 29
+          },
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-split",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-cfg2tp2",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-edit",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-edit",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        }
+      ]
+    },
+    {
       "id": "qwen38-27b",
       "name": "Qwen 3.8 27B (DFlash2)",
       "summary": "Lossless speculative decoding (DFlash2) on 1 or 2 Tenstorrent p150a",
@@ -104,6 +418,263 @@
           "artifacts": [],
           "yanked": false,
           "notes": "pinned to a commit of the private plugin repo; not published yet"
+        },
+        {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "commit": "5f809a16a8f19446564bd9b79d101a657d66c36f",
+          "tree_sha256": "5f5a35cecf06820c1f04eb825ccefc711d34dcf33d7d8af40d88bcaa3ad7a903",
+          "manifest_sha256": "481cbcaa1ada1accc93536e9b38828e03cb02413d5a981e479659b3a0400feb5",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "4card": "unmeasured",
+            "2card": 23,
+            "1card": 23
+          },
+          "topologies": [
+            {
+              "name": "4card",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B (DFlash2 + Paged-KV)",
+      "summary": "35B MoE (3B active, bf4_bf8 universal cache, DFlash2, up to 1M context) on 1, 2 or 4 p150a",
+      "modality": "chat",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-qwen4-35b-a3b",
+      "maintainer": "exit-the-moat",
+      "trust": "experimental",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "Qwen/Qwen4-35B-A3B-FP8",
+          "licence": "Apache-2.0",
+          "size_gb": 60.2
+        },
+        {
+          "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+          "licence": "Apache-2.0 (HF card silent; treated as Apache-2.0 with attribution to RadixArk/SpecForge)",
+          "size_gb": 0.79
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "37404e2a9e2fc00fae59927dcc37f0cb7ebc9d6f",
+          "tree_sha256": "1f8c91a80be3520d7d93248c07974ba9c8166187214b5e4c008bcd859069c41e",
+          "manifest_sha256": "6a36fd034638573cddb698e5163f75f129b3c8dcf5f56d36f9908e33af2d0562",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "1card": 22,
+            "2card": 22,
+            "4card": 22
+          },
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": 28.32,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 23.25,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 6.97,
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false,
+          "notes": "local/private plugin; do not publish before its episode is out"
+        }
+      ]
+    },
+    {
+      "id": "seedvr2-7b",
+      "name": "SeedVR2-7B (Video Super-Resolution)",
+      "summary": "One-step diffusion video super-resolution (768p -> 1080p, 46.2 dB vs CPU) on 1 or 2 p150a",
+      "modality": "video",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-seedvr2-7b",
+      "maintainer": "exit-the-moat",
+      "trust": "experimental",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "ByteDance-Seed/SeedVR2-7B",
+          "licence": "Apache-2.0",
+          "size_gb": 34.0
+        },
+        {
+          "repo": "ByteDance-Seed/SeedVR2-3B",
+          "licence": "Apache-2.0",
+          "size_gb": 0.01
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "c5512e327b67a354c87ff0d2a158ad62e5a7dfbe",
+          "tree_sha256": "044a079b23293988f50c3b23e8b4b0e18a052b143e7241fd5dd31b5301cfa897",
+          "manifest_sha256": "317a86d92c261fc172b38d0e145f98342b4891b0808af600ddf57c3aabf95869",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false,
+          "notes": "local/private plugin; do not publish before its episode is out"
+        }
+      ]
+    },
+    {
+      "id": "wan22-a14b",
+      "name": "Wan 2.2 A14B (T2V / I2V / Lightning)",
+      "summary": "14B MoE video generation (40-step T2V/I2V and 4-step Lightning/Distill) on 2 linked Tenstorrent p150a",
+      "modality": "video",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-wan22-a14b",
+      "maintainer": "exit-the-moat",
+      "trust": "official",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+          "licence": "Apache-2.0",
+          "size_gb": 126
+        },
+        {
+          "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+          "licence": "Apache-2.0",
+          "size_gb": 126
+        },
+        {
+          "repo": "lightx2v/Wan2.2-Lightning",
+          "licence": "Apache-2.0",
+          "size_gb": "unmeasured"
+        },
+        {
+          "repo": "lightx2v/Wan2.2-Distill-Models",
+          "licence": "Apache-2.0",
+          "size_gb": "unmeasured"
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "bdced78d1a58c96a59849f6a10c6ec9a9892650e",
+          "tree_sha256": "89f952280169d3ee09a027ee4c28a397b0fe92c6c92897c67c11c31413896a98",
+          "manifest_sha256": "60a1231af286433ea16a15fc2e9e771df0f69aa4868fb25a4a3478adaed5eefe",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "2card-t2v": 43,
+            "2card-lightning": 43,
+            "2card-i2v": 43,
+            "2card-distill": 43
+          },
+          "topologies": [
+            {
+              "name": "2card-t2v",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-lightning",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-i2v",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-distill",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
         }
       ]
     },

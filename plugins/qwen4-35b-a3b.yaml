@@ -1,0 +1,50 @@
+id: qwen4-35b-a3b
+name: Qwen4-35B-A3B (DFlash2 + Paged-KV)
+summary: 35B MoE (3B active, bf4_bf8 universal cache, DFlash2, up to 1M context) on 1, 2 or 4 p150a
+modality: chat
+repo: https://github.com/exit-the-moat/moatgate-plugin-qwen4-35b-a3b
+maintainer: exit-the-moat
+trust: experimental
+code_licence: Apache-2.0
+models:
+- repo: Qwen/Qwen4-35B-A3B-FP8
+  licence: Apache-2.0
+  size_gb: 60.2
+- repo: RadixArk/Qwen4-35B-A3B-Dflash2
+  licence: Apache-2.0 (HF card silent; treated as Apache-2.0 with attribution to RadixArk/SpecForge)
+  size_gb: 0.79
+releases:
+- version: 1.0.0
+  tag: v1.0.0
+  commit: 37404e2a9e2fc00fae59927dcc37f0cb7ebc9d6f
+  tree_sha256: 1f8c91a80be3520d7d93248c07974ba9c8166187214b5e4c008bcd859069c41e
+  manifest_sha256: 6a36fd034638573cddb698e5163f75f129b3c8dcf5f56d36f9908e33af2d0562
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    1card: 22
+    2card: 22
+    4card: 22
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: 28.32
+    host_ram_gb: unmeasured
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: 23.25
+    host_ram_gb: unmeasured
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: 6.97
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
+  notes: local/private plugin; do not publish before its episode is out

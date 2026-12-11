@@ -278,8 +278,8 @@
         {
           "version": "1.2.0",
           "tag": "v1.2.0",
-          "commit": "4c116f55358ee9cb7a7a6b70f922f7b1973c1ee9",
-          "tree_sha256": "38ca6e83655aa77fa5b5085b50e813aab1310ad90b034fe052b0c8e6c77a5dc1",
+          "commit": "58b13d8ccc835cf773ac5db452e43b986f1c0748",
+          "tree_sha256": "d1915e6b8d27fc667b8913aeb904f48146f15aa885e98db852bca52630ec9bfe",
           "manifest_sha256": "d5da41fd1c22688eee4deebca598f2cc827eeb64715158c8b2d8def7c958f6a0",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -552,8 +552,8 @@
         {
           "version": "1.3.0",
           "tag": "v1.3.0",
-          "commit": "142c068e1c5522cd74611515fca254ff095a529f",
-          "tree_sha256": "1b6051a97cf3be3bc639c4d43ddd83c007da30177b6eb02ec9a2a2edc789ed21",
+          "commit": "4604089acb535dcbadebbc1c1ab07a173ea20310",
+          "tree_sha256": "9deab61ef9402259c6afcd44b9b6c20f4a73c08ec24ab6a2219bcff64a8add84",
           "manifest_sha256": "46b3cfe06003e3453244de5832a60c903277f2dd878439cba08f7ae33d82bb63",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",

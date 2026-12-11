@@ -40,3 +40,32 @@ releases:
     host_ram_gb: unmeasured
   artifacts: []
   yanked: false
+- version: 1.1.0
+  tag: v1.1.0
+  commit: 55605d914089317a99d95386e999c9cc55789ea3
+  tree_sha256: 7b31c81d8c8f0f4371006bbd6bf76f3595bd483c3058d14c5846e7002c559bc0
+  manifest_sha256: 84c4da09dbb520fb9b3a4ddef39bda796b8a6510a9518f9c2160b60d23537cce
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: runtime:tt-metal-70222e90-drama3
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

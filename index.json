@@ -390,18 +390,23 @@
     },
     {
       "id": "qwen-image-21",
-      "name": "Qwen-Image 2.1",
-      "summary": "7.1B single-stream DiT text-to-image on one Tenstorrent p150a (104.6 FHD images/h)",
+      "name": "Qwen-Image 2.1 (& Edit / Turbo)",
+      "summary": "7.1B single-stream DiT text-to-image, multi-reference editing, and 8-step Turbo on 1 Tenstorrent p150a (104.6 FHD images/h)",
       "modality": "image",
       "repo": "https://github.com/exit-the-moat/moatgate-plugin-qwen-image-21",
       "maintainer": "exit-the-moat",
-      "trust": "experimental",
+      "trust": "official",
       "code_licence": "Apache-2.0",
       "models": [
         {
           "repo": "Qwen/Qwen-Image-2.1",
           "licence": "Qwen Research License",
           "size_gb": 33.1
+        },
+        {
+          "repo": "Qwen/Qwen-Image-2.1-Turbo",
+          "licence": "Qwen Research License",
+          "size_gb": 14.0
         }
       ],
       "releases": [
@@ -448,6 +453,43 @@
           "topologies": [
             {
               "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        },
+        {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "commit": "ab6bac1a24f033c61fb45722dfd6f236aec55591",
+          "tree_sha256": "80695a253f3c56deb04205441df8fd0d92433c0746d4c535343eafe8617a549f",
+          "manifest_sha256": "8f9a80a5cf6d029cbdc8e4b4703c4974b76fdd417cfd3a8646433a394716e88f",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "1card-edit",
+              "cards": 1,
+              "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "1card-turbo",
               "cards": 1,
               "card_dram_gb": "unmeasured",
               "host_ram_gb": "unmeasured"
@@ -754,7 +796,7 @@
       "modality": "chat",
       "repo": "https://github.com/exit-the-moat/moatgate-plugin-qwen4-35b-a3b",
       "maintainer": "exit-the-moat",
-      "trust": "experimental",
+      "trust": "official",
       "code_licence": "Apache-2.0",
       "models": [
         {
@@ -820,6 +862,50 @@
           "commit": "0248a0b31b82eb9a2d853d6abd3bd708574a966d",
           "tree_sha256": "fe5abcb3321256d29d72ef8a263a800212922d34d3cf9b7510ad0c38c7b6600a",
           "manifest_sha256": "b9ac44681d385e8f56e2cf8177be71f7049e5e4736edff2bc233e1ff9932fa39",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "1card": 22,
+            "2card": 22,
+            "4card": 22
+          },
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": 28.32,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 23.25,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 6.97,
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        },
+        {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "commit": "70457170f0235e7a52ecc3633c464dfd2973a259",
+          "tree_sha256": "29fce4292a0e90596f946014a1fea5556860318451dee1a4a609e1f3613ff05e",
+          "manifest_sha256": "d4f7bb49da6090e72524d41a065256c88e096471fa6290f3db721af7d230a146",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
           "runtime": "image:de59f8a",

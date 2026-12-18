@@ -32,7 +32,7 @@ releases:
   notes: pinned to a commit of the private plugin repo; not published yet
 - version: 1.1.0
   tag: v1.1.0
-  commit: 2fbb1970daa3e9ee327c2078eee084809e114df3
+  commit: ea526cfcc30ac7bf4bd7225f40462aaca0aa582c
   tree_sha256: a89601d18a58dfbd8f7e1e59b39fbd5400d38176733dd5fa44f74c049059b8e3
   manifest_sha256: 45071ccae36de505f572b6f8f6d5fe1ffa4cc0b829f9760a93fe2ba1a7f2c0af
   plugin_api: 1
@@ -48,4 +48,3 @@ releases:
     host_ram_gb: unmeasured
   artifacts: []
   yanked: false
-  notes: real faster-whisper runner; RTF measured on a desktop PC (see the plugin's results/), server unmeasured

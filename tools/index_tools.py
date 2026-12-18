@@ -211,7 +211,8 @@ def main() -> None:
     elif a.cmd == "sign":
         import datetime
         d = Path(a.dir)
-        tc = f"moatgate-index {datetime.date.today().isoformat()} file:index.json"
+        ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        tc = f"moatgate-index {ts} file:index.json"
         import getpass
         if not a.key:
             a.key = str(default_signing_key())

@@ -100,3 +100,46 @@ releases:
     host_ram_gb: unmeasured
   artifacts: []
   yanked: false
+- version: 1.1.1
+  tag: v1.1.1
+  commit: 9dcd999bd73569820645ecc1cc47c73b6e35149e
+  tree_sha256: a115f0927f17c86f204f541643fb0e40e54fb101ff1c0eddff2d3c709f5cb800
+  manifest_sha256: 1cee4edb4e0c8207ec8fdf793a27b43c738cb4619914051f620ab69f91d9896e
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    1card: 28
+    2card-split: 29
+    4card-cfg2tp2: 29
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card-split
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-cfg2tp2
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card-edit
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-edit
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

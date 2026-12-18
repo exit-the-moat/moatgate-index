@@ -79,3 +79,71 @@ releases:
     host_ram_gb: unmeasured
   artifacts: []
   yanked: false
+- version: 1.2.0
+  tag: v1.2.0
+  commit: ac30b2df6f8a0b4a56aa6889366fa367f94cb781
+  tree_sha256: 43bc73497ab53fa5f1858128ac4bca655b4310044842147bba6bcfbd4f29c6b9
+  manifest_sha256: c9e2a23a15475476caaa0a16a5e258cab64cb8b8b5c02746cb641248ec388e62
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: runtime:tt-metal-70222e90-drama3
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card-pipe
+    cards: 2
+    links: none
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 3card-tp2
+    cards: 3
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-tp3
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
+- version: 1.2.1
+  tag: v1.2.1
+  commit: 491551e29d0592e922e9c9832fd92aaf8c7c7b8a
+  tree_sha256: b2c535151b3c48acb01b8ac01cab0f0d8732d0135b8053511c3f6c74e35ed46d
+  manifest_sha256: 3bacfcb9a46ad65da179561458f126d0262e0a667d3e0a103484d4f7169f7f19
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: runtime:tt-metal-70222e90-drama3
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card-pipe
+    cards: 2
+    links: none
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 3card-tp2
+    cards: 3
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card-tp3
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

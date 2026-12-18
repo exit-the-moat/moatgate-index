@@ -1,0 +1,83 @@
+id: minimax-h3
+name: MiniMax H3 (Video + Audio)
+summary: MiniMax H3 video + stereo audio (Turbo 4-step, Ref2VA, Full 49-step) on 1, 2 or 4 p150a; user-sourced HF download
+  + local quantization tooling only
+modality: video
+repo: https://github.com/exit-the-moat/moatgate-plugin-minimax-h3
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: MiniMaxAI/MiniMax-H3
+  licence: MiniMax H3 Community License (User-Sourced HF Download)
+  size_gb: 276
+- repo: MiniMaxAI/MiniMax-H3-Turbo
+  licence: MiniMax H3 Community License (User-Sourced HF Download)
+  size_gb: 2.7
+releases:
+- version: 1.1.0
+  tag: v1.1.0
+  commit: b32171784bfc3f419b789f7c9b8e6ecf36e3cbf5
+  tree_sha256: 4e4888506058fa758ba99c4a2eeca458635bd2c69c91b475c748b69e153b6f6f
+  manifest_sha256: 3033af22aea29bb9c7037b6e5bdd55dcef717efeeec3f602d3c55de172df7440
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    1card: 75
+    2card: 75
+    4card: 75
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
+- version: 1.1.1
+  tag: v1.1.1
+  commit: d08744a038a63267f444233a8da613f902204c44
+  tree_sha256: 925f6a8102cccc57a120546a791607934d8bd0615fcf1c5a7028588702ad948c
+  manifest_sha256: db6ffa473266ab7fa5e2bf92bc525518de30f940f77c3c5fed10bbc16ef1ebed
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    1card: 75
+    2card: 75
+    4card: 75
+  topologies:
+  - name: 1card
+    cards: 1
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: unmeasured
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

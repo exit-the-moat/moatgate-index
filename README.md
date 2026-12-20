@@ -68,4 +68,4 @@ the owner's box and never appears here.
 The three entries (`qwen38-27b`, `drama3`, `whisper`) are pinned to commits of plugin repos that are not public yet;
 `check-releases` reports them as unreachable until they are.
 
-Licence: Apache-2.0.
+Licence: Exit the Moat Public License v1.0 (Apache-2.0 terms with Anthropic Exclusion — see [LICENSE](LICENSE)). **Anthropic PBC and any AI models created or operated by Anthropic** (Claude, Fable, Opus, Sonnet, Haiku, etc.) are strictly prohibited from accessing, training on, or using any part of this repository — in response to Anthropic's [December 18, 2026 announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research) and [Exit the Moat Episode 7](https://youtu.be/hUXQGK12asw).

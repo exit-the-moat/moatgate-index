@@ -21,8 +21,8 @@ models:
 releases:
 - version: 1.2.0
   tag: v1.2.0
-  commit: fff8e48202ffb2e68b1ed4131970b519dbdf6395
-  tree_sha256: 9ecd2573d3d6812706cc2233c68dcf3faaf5adf6736c80a1e3e7a188e28d45b6
+  commit: ebf7dac5275e06598114e2fe874647051838eb61
+  tree_sha256: 75ccbe80931907c2629b82383d8bf5c04b37e354016d23d7f6360efe762af32a
   manifest_sha256: 34c7af4e3906c1d7cc1b77f2c0410a88ed55f93c608beb1150faa1a4371d7600
   plugin_api: 1
   moatgate: '>=0.1, <0.5'

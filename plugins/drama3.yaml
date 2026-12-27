@@ -52,9 +52,9 @@ releases:
   yanked: false
 - version: 1.1.1
   tag: v1.1.1
-  commit: ebc7b90461c5f5787d9be9c2950ce691a0114c90
-  tree_sha256: 247a6683d62e1992d0e682f2a81e8d91d1770b25eb203caa23db87339d93c7d2
-  manifest_sha256: 13c50859da333c8800d4fbca47bbaf3ddbc6517bf94f7bcd5be4081890a78e9b
+  commit: 6e93aa814c22d6fb181e5e0170742cd916228ab3
+  tree_sha256: 9c821c59085a01d3f30469f37b06130fca36a39a65f69c03bf1e69d0a543f73b
+  manifest_sha256: b264ca02bf12eb6dfaabef8c2ce975c8efb8dab3c619724bc35939d4efcc8375
   plugin_api: 1
   moatgate: '>=0.1, <0.5'
   runtime: runtime:tt-metal-70222e90-drama3

@@ -45,8 +45,8 @@ releases:
   yanked: false
 - version: 1.1.0
   tag: v1.1.0
-  commit: e4f5fe7e2a867c0c90c707684b651a9f8de0c7bf
-  tree_sha256: 29950c1795c280463a878e1cc43e5da289ca984ecc11937c8818b12b6028e1f1
+  commit: cd46a002932803adaef96de21a327df37b9be636
+  tree_sha256: 2a92da8a90a201b05d0bb5d98a6e0dd33616251eaa37fc1fd33b4aaf8d41f00e
   manifest_sha256: df01cedecdf977ed1dc85bcf6ae242ba7850a46abe6d13dcb4c257f828a7ad62
   plugin_api: 1
   moatgate: '>=0.1, <0.5'

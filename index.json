@@ -72,9 +72,9 @@
         {
           "version": "1.1.1",
           "tag": "v1.1.1",
-          "commit": "ebc7b90461c5f5787d9be9c2950ce691a0114c90",
-          "tree_sha256": "247a6683d62e1992d0e682f2a81e8d91d1770b25eb203caa23db87339d93c7d2",
-          "manifest_sha256": "13c50859da333c8800d4fbca47bbaf3ddbc6517bf94f7bcd5be4081890a78e9b",
+          "commit": "6e93aa814c22d6fb181e5e0170742cd916228ab3",
+          "tree_sha256": "9c821c59085a01d3f30469f37b06130fca36a39a65f69c03bf1e69d0a543f73b",
+          "manifest_sha256": "b264ca02bf12eb6dfaabef8c2ce975c8efb8dab3c619724bc35939d4efcc8375",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
           "runtime": "runtime:tt-metal-70222e90-drama3",
@@ -194,8 +194,8 @@
         {
           "version": "1.1.1",
           "tag": "v1.1.1",
-          "commit": "58b7830fbd050f30d6d1bb00a0599640a6ee5391",
-          "tree_sha256": "e2700058152f8e7570e1df92b862d94b5041847f4c453323ac18cab1ef6e846d",
+          "commit": "ec3bb7a27098aae8f4b290f6c8969be6c1f4ce3b",
+          "tree_sha256": "099600a7b45c2686e1d4e67195fef1d6db73c38424240d66afc6f69cd4ec2fdb",
           "manifest_sha256": "1ee9824c7a0128d7212abc4626d8fa8a3c10ab18644bf4fd17718b4122a2ac16",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -393,8 +393,8 @@
         {
           "version": "1.2.1",
           "tag": "v1.2.1",
-          "commit": "af5328573c50d6ac61510f26e6d20a0928dcd0e8",
-          "tree_sha256": "ecbd9b08caca86f5044597dfb332da7ccb9c4bda68c6c92c27e22ea9285e6789",
+          "commit": "0eb70c2ce46f5da52ab8ed39d32278effdeb026b",
+          "tree_sha256": "b2499c0d50b9a37b6f718b743211f46a7dc9fabed9d5f9d53868f5c097e306c9",
           "manifest_sha256": "33a6f8cfe9525045b380715fcda69940acc703d8150fea82688d051d9fe3ff3f",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -523,8 +523,8 @@
         {
           "version": "1.0.1",
           "tag": "v1.0.1",
-          "commit": "84f2bb3831c9976d9916cf6ab05ce61c7d92a28e",
-          "tree_sha256": "481b16cd35400f514fe02b6a671d39ba86835c0f3456c5f91138bfb4ea0e96d5",
+          "commit": "dd38f611a39313e56b069047e46194d89878166e",
+          "tree_sha256": "337661635aa28d449e8894aa0bb811e4996bdcaf8df0a689ec90671c175263ec",
           "manifest_sha256": "9d35c79bccc1dbadaf4fcebcec745d69e46a32562f90a72b8bf00eb6582d1e8a",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -651,8 +651,8 @@
         {
           "version": "1.1.1",
           "tag": "v1.1.1",
-          "commit": "e729d1d277fe12467f1b832d3603a3f5de79a667",
-          "tree_sha256": "1a3ff94a60263692bd88103504bc3d7df0a5061b67cf90508813db24e089c32f",
+          "commit": "fff6d3a638590c128f380087c66fbfb85e2a3bb0",
+          "tree_sha256": "6cae77f245d21ebe1fd1513d5c2166e2fd2d6ca20b582d9410b29878188700d3",
           "manifest_sha256": "db6ffa473266ab7fa5e2bf92bc525518de30f940f77c3c5fed10bbc16ef1ebed",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -852,8 +852,8 @@
         {
           "version": "1.2.1",
           "tag": "v1.2.1",
-          "commit": "74bf501b7ac502d9bdada64959e6ebd4f21bc48d",
-          "tree_sha256": "809566f9291172ea6c0a4bdb51f7f2e6731183391169a3f81efd23f506a06d83",
+          "commit": "19cc1c5325d0177d2721675348a01fcfe2d3f812",
+          "tree_sha256": "c4a9cb3c07f1421097d5ee3090d63c7306f4263a3dc945a85054f9496c642b86",
           "manifest_sha256": "3bacfcb9a46ad65da179561458f126d0262e0a667d3e0a103484d4f7169f7f19",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -889,6 +889,88 @@
               "cards": 4,
               "links": "required",
               "card_dram_gb": "unmeasured",
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "muse-glimmer-15-30b",
+      "name": "Muse-Glimmer-1.5-30B (NVFP4 + BF8 DFlash2 + 1M Lightning Indexer)",
+      "summary": "30B dense hybrid attention (39 SWA-2048 + 13 Global NoPE, NVFP4 target + BF8 DFlash2 R=16 drafter, 100% on-card single-trace loop with bounded LRU trace cache, shared 1024-tok prefix tree, opt-in 1M BSFP4 Lightning Indexer & O(L) Sparse Prefill, 1x or 2x p150a)",
+      "modality": "chat",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-muse-glimmer-15-30b",
+      "maintainer": "exit-the-moat",
+      "trust": "official",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+          "licence": "Apache-2.0",
+          "size_gb": 17.4
+        },
+        {
+          "repo": "meta-models/Muse-Glimmer-1.5-30B-assistant",
+          "licence": "Apache-2.0",
+          "size_gb": 5.2
+        },
+        {
+          "repo": "exit-the-moat/Muse-Glimmer-1.5-30B-Lightning-Indexer",
+          "licence": "MITNC-1.0",
+          "size_gb": 0.13
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "commit": "fff8e48202ffb2e68b1ed4131970b519dbdf6395",
+          "tree_sha256": "9ecd2573d3d6812706cc2233c68dcf3faaf5adf6736c80a1e3e7a188e28d45b6",
+          "manifest_sha256": "34c7af4e3906c1d7cc1b77f2c0410a88ed55f93c608beb1150faa1a4371d7600",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "1card": 18,
+            "1card-1m-indexer": 18,
+            "2card": 18,
+            "2card-1m-indexer": 18
+          },
+          "topologies": [
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-1m-indexer",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "1card",
+              "cards": 1,
+              "links": "none",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "1card-1m-indexer",
+              "cards": 1,
+              "links": "none",
+              "card_dram_gb": 28.0,
               "host_ram_gb": "unmeasured"
             }
           ],
@@ -1047,8 +1129,8 @@
         {
           "version": "1.3.1",
           "tag": "v1.3.1",
-          "commit": "6c9f4e0d173bc39fe4a3a09f7c1b4514dcd83c27",
-          "tree_sha256": "80507c971890ff9b95ce1b57f8cdc9a2e3699f51f3a61f6e44dd97116f1a6c8a",
+          "commit": "5bb9da139669a6cc22d64b5ab4811966233ad54b",
+          "tree_sha256": "e796c534442c98efced48f2805b87d43f778b5920e60a97380542f59a6c413ef",
           "manifest_sha256": "12f7215008890d36d9540cdf253ef1064ce7bfbc7851b8710f42189502d81923",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -1224,8 +1306,8 @@
         {
           "version": "1.1.1",
           "tag": "v1.1.1",
-          "commit": "9f5b83c25902cf5e832077c8f0eb7a23f07ef458",
-          "tree_sha256": "6334443f82d22ff8aa7d34c1d070ade1f1611cd3f492f5413b51281b8514f848",
+          "commit": "73f4ff4eb5f3c4a0b0666cf5e0dcab562c651b28",
+          "tree_sha256": "2dfa9cec8ffe50808d131cfb149966a56fcd1412159f79303c35550474535c19",
           "manifest_sha256": "1cee4edb4e0c8207ec8fdf793a27b43c738cb4619914051f620ab69f91d9896e",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -1431,8 +1513,8 @@
         {
           "version": "1.2.1",
           "tag": "v1.2.1",
-          "commit": "3185b230f4ed6bda3fb9fb8e25d85bebc3fc4ae0",
-          "tree_sha256": "3009dc4131206ced074d98f8c04679cf19b96846ac1f9513ae1826a75ef63f35",
+          "commit": "f9bd66cd48abad5da15fbd1f86551f597cbdd8b0",
+          "tree_sha256": "141f978d36093980bfe9d183127b640335c5e57ba9470af3d05e5035d96c47e6",
           "manifest_sha256": "56bc4d99ba882bf604120f9308cbdfac0d1e82e16093cf0161e11ec51654ac02",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -1536,8 +1618,8 @@
         {
           "version": "1.1.0",
           "tag": "v1.1.0",
-          "commit": "e4f5fe7e2a867c0c90c707684b651a9f8de0c7bf",
-          "tree_sha256": "29950c1795c280463a878e1cc43e5da289ca984ecc11937c8818b12b6028e1f1",
+          "commit": "cd46a002932803adaef96de21a327df37b9be636",
+          "tree_sha256": "2a92da8a90a201b05d0bb5d98a6e0dd33616251eaa37fc1fd33b4aaf8d41f00e",
           "manifest_sha256": "df01cedecdf977ed1dc85bcf6ae242ba7850a46abe6d13dcb4c257f828a7ad62",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -2090,8 +2172,8 @@
         {
           "version": "1.4.0",
           "tag": "v1.4.0",
-          "commit": "bcabb4b6293c6a1352e0deef76f172439ceefed1",
-          "tree_sha256": "6574e514a22eef73cb198d1fc06ec4d024736713fcbef242e3048828e79acb28",
+          "commit": "6d34cc2ec4fc2a585f4fd3abf95e196da3731dcc",
+          "tree_sha256": "7907190030f173a9d77273980ff7e64fa429b6fe3f2cf30b62cf1a922af29792",
           "manifest_sha256": "3c56ba666c246aadccaa07dc71e573f1d9c94da37b989c39993922123c7510c8",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -2239,8 +2321,8 @@
         {
           "version": "1.1.1",
           "tag": "v1.1.1",
-          "commit": "bdace63cc27731d3455e65456f97632e2e922dd1",
-          "tree_sha256": "0c6a86bb0cc1c00e9f0c89f7109cb11dcd9f9037c4dd3fc37b9e0df714e3d7b9",
+          "commit": "d3edf5c6c2a768dd1541dd4bb0ff21672f5977ca",
+          "tree_sha256": "a55d833270b1b54cbc0de7f123bae196cef999558f4dc42b028d2718fe7c5fd1",
           "manifest_sha256": "a94aeee4b9834e9bc600dedd9b2db2a3c7b13d1d0d6d88176fea19acaf33fd98",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
@@ -2316,8 +2398,8 @@
         {
           "version": "1.1.0",
           "tag": "v1.1.0",
-          "commit": "ea526cfcc30ac7bf4bd7225f40462aaca0aa582c",
-          "tree_sha256": "a89601d18a58dfbd8f7e1e59b39fbd5400d38176733dd5fa44f74c049059b8e3",
+          "commit": "5a0ddc30343449d7c607d3d0bdb315d85cffec1f",
+          "tree_sha256": "f212bc203c9d68db931b39c7992cb6cd2ccbccb67df4171bbcf84679e5a5754b",
           "manifest_sha256": "45071ccae36de505f572b6f8f6d5fe1ffa4cc0b829f9760a93fe2ba1a7f2c0af",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",

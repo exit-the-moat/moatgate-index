@@ -1,0 +1,61 @@
+id: muse-glimmer-15-30b
+name: Muse-Glimmer-1.5-30B (NVFP4 + BF8 DFlash2 + 1M Lightning Indexer)
+summary: 30B dense hybrid attention (39 SWA-2048 + 13 Global NoPE, NVFP4 target + BF8 DFlash2 R=16 drafter, 100% on-card single-trace
+  loop with bounded LRU trace cache, shared 1024-tok prefix tree, opt-in 1M BSFP4 Lightning Indexer & O(L) Sparse Prefill,
+  1x or 2x p150a)
+modality: chat
+repo: https://github.com/exit-the-moat/moatgate-plugin-muse-glimmer-15-30b
+maintainer: exit-the-moat
+trust: official
+code_licence: Apache-2.0
+models:
+- repo: meta-models/Muse-Glimmer-1.5-30B-NVFP4
+  licence: Apache-2.0
+  size_gb: 17.4
+- repo: meta-models/Muse-Glimmer-1.5-30B-assistant
+  licence: Apache-2.0
+  size_gb: 5.2
+- repo: exit-the-moat/Muse-Glimmer-1.5-30B-Lightning-Indexer
+  licence: MITNC-1.0
+  size_gb: 0.13
+releases:
+- version: 1.2.0
+  tag: v1.2.0
+  commit: fff8e48202ffb2e68b1ed4131970b519dbdf6395
+  tree_sha256: 9ecd2573d3d6812706cc2233c68dcf3faaf5adf6736c80a1e3e7a188e28d45b6
+  manifest_sha256: 34c7af4e3906c1d7cc1b77f2c0410a88ed55f93c608beb1150faa1a4371d7600
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    1card: 18
+    1card-1m-indexer: 18
+    2card: 18
+    2card-1m-indexer: 18
+  topologies:
+  - name: 2card
+    cards: 2
+    links: required
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  - name: 2card-1m-indexer
+    cards: 2
+    links: required
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  - name: 1card
+    cards: 1
+    links: none
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  - name: 1card-1m-indexer
+    cards: 1
+    links: none
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false

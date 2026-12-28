@@ -976,6 +976,59 @@
           ],
           "artifacts": [],
           "yanked": false
+        },
+        {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "commit": "f5ecef22bc0e2caa84c5ed96b242be4f7bae4297",
+          "tree_sha256": "d06f7109a342aa1cc7e2e476293ffa1556c8c6eeb4445cd8117e616e65295884",
+          "manifest_sha256": "f67f66b98c2223cbbeccc7311c747c28e5e7aa9755eb3c07ec626fc8b8c4595a",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "1card": 18,
+            "1card-1m-indexer": 18,
+            "2card": 18,
+            "2card-1m-indexer": 18
+          },
+          "topologies": [
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-1m-indexer",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "1card",
+              "cards": 1,
+              "links": "none",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "1card-1m-indexer",
+              "cards": 1,
+              "links": "none",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
         }
       ]
     },
@@ -2175,6 +2228,66 @@
           "commit": "142bedd215a7b0be3c10667a608bc5f94ec6aeda",
           "tree_sha256": "c7ddc0eb69c8ad5c3f785893b3fc2e3c39be3a5f9f0d400e6e479c2e458ad431",
           "manifest_sha256": "c8622a5e2c2be870e5f67f236697fa4e318c3bf2fa16ff9f2b7798f4ba9f2c7e",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "1card": 22,
+            "2card": 22,
+            "4card": 22,
+            "2card-bf4": 22,
+            "4card-bf4": 22
+          },
+          "topologies": [
+            {
+              "name": "1card",
+              "cards": 1,
+              "card_dram_gb": 28.5,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 30.39,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 28.5,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "2card-bf4",
+              "cards": 2,
+              "links": "required",
+              "card_dram_gb": 28.5,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-bf4",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 28.5,
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false
+        },
+        {
+          "version": "1.4.1",
+          "tag": "v1.4.1",
+          "commit": "2414145aaf2ff76c9c39900c810b1122a392bf62",
+          "tree_sha256": "acea7f9aaf36d472591659368e6a6cdefdefef57c706ebc81590aba13c5ab4d0",
+          "manifest_sha256": "2e826777ffbcb3f00d3c3f9c8d42114b2ec2599144a7904f0f7bebe7f1fd8dce",
           "plugin_api": 1,
           "moatgate": ">=0.1, <0.5",
           "runtime": "image:de59f8a",

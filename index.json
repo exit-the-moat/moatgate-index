@@ -1086,6 +1086,73 @@
       ]
     },
     {
+      "id": "nemochonk-nano-95b",
+      "name": "NemoChonk-Nano-95B (MXFP4/bsfp4 + DFlash2 + 2.58M KV)",
+      "summary": "Available from Sunday, 3.1.2027. 95.2B Latent-MoE (6.7B active, 32 GDP + 8 DSA K=2048, custom bsfp4 + compact UE8M0, 4-link p150a TP4 ring, Tree-8/Fork-4 DFlash2, 2.58M shared prefix tree, lazy Pixtral ViT)",
+      "modality": "chat",
+      "repo": "https://github.com/exit-the-moat/moatgate-plugin-nemochonk-nano-95b",
+      "maintainer": "exit-the-moat",
+      "trust": "official",
+      "code_licence": "Apache-2.0",
+      "models": [
+        {
+          "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "licence": "Apache-2.0",
+          "size_gb": 63.3
+        },
+        {
+          "repo": "sh0wie/NemoChonk-Nano-95B-A7B-DFlash2-Code",
+          "licence": "Apache-2.0",
+          "size_gb": 1.84
+        },
+        {
+          "repo": "TensorFold/NemoChonk-Nano-95B-A7B-DFlash2",
+          "licence": "Apache-2.0",
+          "size_gb": 1.84
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "f0cd57102a9d573d9d96976b191c4841d19354d8",
+          "tree_sha256": "6a9ef1201e67ba71568793a608c899b0d0757eb5cb8b95fb198711f6e844334e",
+          "manifest_sha256": "af40bb74474283bab36d2f19eb65f7dc891d596d913b3719274d0cda1fccaf59",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "4card": 60,
+            "4card-general": 60
+          },
+          "topologies": [
+            {
+              "name": "4card",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-general",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false,
+          "notes": "Available from Sunday, 3.1.2027."
+        }
+      ]
+    },
+    {
       "id": "qwen-image-21",
       "name": "Qwen-Image 2.1 (& Edit / Turbo)",
       "summary": "7.1B single-stream DiT text-to-image, multi-reference editing, and 8-step Turbo on 1 Tenstorrent p150a (104.6 FHD images/h)",

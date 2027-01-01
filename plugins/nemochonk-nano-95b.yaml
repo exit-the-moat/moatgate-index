@@ -1,8 +1,7 @@
 id: nemochonk-nano-95b
 name: NemoChonk-Nano-95B (MXFP4/bsfp4 + DFlash2 + 2.58M KV)
-summary: Available from Sunday, 3.1.2027. 95.2B Latent-MoE (6.7B active, 32 GDP +
-  8 DSA K=2048, custom bsfp4 + compact UE8M0, 4-link p150a TP4 ring, Tree-8/Fork-4
-  DFlash2, 2.58M shared prefix tree, lazy Pixtral ViT)
+summary: Available from Sunday, 3.1.2027. 95.2B Latent-MoE (6.7B active, 32 GDP + 8 DSA K=2048, custom bsfp4 + compact UE8M0,
+  4-link p150a TP4 ring, Tree-8/Fork-4 DFlash2, 2.58M shared prefix tree, lazy Pixtral ViT)
 modality: chat
 repo: https://github.com/exit-the-moat/moatgate-plugin-nemochonk-nano-95b
 maintainer: exit-the-moat
@@ -227,6 +226,35 @@ releases:
   commit: 80b2227ce7efcbd94c3c558b83dbc9c3e1a11e6a
   tree_sha256: 419bd9204ae526fa98ecd133f70a7a94587911bfd45e92414b3b9fc3fa7d5dcb
   manifest_sha256: f1b5a8010d14b9d2e1d91b972bcb35c6dcc62b039c4d544d3996dce6cb972407
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    4card: 60
+    4card-general: 60
+  topologies:
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  - name: 4card-general
+    cards: 4
+    links: required
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
+  notes: Available from Sunday, 3.1.2027.
+- version: 1.0.8
+  tag: v1.0.8
+  commit: d8f19319a786a9396685f7b8ec5336bb14825655
+  tree_sha256: 1b9c3f9214dc55fb8ef119679d21d02089fdde63bb9d7fbb97c17d13a7f0c9af
+  manifest_sha256: 0f838d445c82aef1a5adefa9031ac41f75119bf3735fd324e9ea3242bc6c18c2
   plugin_api: 1
   moatgate: '>=0.1, <0.5'
   runtime: image:de59f8a

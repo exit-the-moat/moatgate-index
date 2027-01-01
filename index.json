@@ -1491,6 +1491,44 @@
           "artifacts": [],
           "yanked": false,
           "notes": "Available from Sunday, 3.1.2027."
+        },
+        {
+          "version": "1.0.10",
+          "tag": "v1.0.10",
+          "commit": "62920a6b04cf9179edf837c85c1f7c025f415ce1",
+          "tree_sha256": "f53b815bf3df7a14d8f5ed5d5b5820d05989c563da3826e2a66720486c5cd067",
+          "manifest_sha256": "fdf80c5e0a2312009fd4efe4348babe3b0515e56fcabb30f9d3fba94699e0611",
+          "plugin_api": 1,
+          "moatgate": ">=0.1, <0.5",
+          "runtime": "image:de59f8a",
+          "firmware": ">=19.15.0",
+          "tt_kmd": ">=2.11.0",
+          "boards": [
+            "p150a"
+          ],
+          "cache_gb": {
+            "4card": 60,
+            "4card-general": 60
+          },
+          "topologies": [
+            {
+              "name": "4card",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            },
+            {
+              "name": "4card-general",
+              "cards": 4,
+              "links": "required",
+              "card_dram_gb": 28.0,
+              "host_ram_gb": "unmeasured"
+            }
+          ],
+          "artifacts": [],
+          "yanked": false,
+          "notes": "Available from Sunday, 3.1.2027."
         }
       ]
     },

@@ -104,4 +104,33 @@ releases:
     host_ram_gb: unmeasured
   artifacts: []
   yanked: false
+  notes: Available from Sunday, 3.1.2027.
+- version: 1.0.3
+  tag: v1.0.3
+  commit: 8c33fb88e4e89b41a356da85e8681e693eb9f85e
+  tree_sha256: a9b182fb51a4599278c0aab89591d773297719a4fedb66917ae275711d2e2692
+  manifest_sha256: a222326b4c867d9c7941e1d6ab3d624992901be469994b97ed42485f5533eb8b
+  plugin_api: 1
+  moatgate: '>=0.1, <0.5'
+  runtime: image:de59f8a
+  firmware: '>=19.15.0'
+  tt_kmd: '>=2.11.0'
+  boards:
+  - p150a
+  cache_gb:
+    4card: 60
+    4card-general: 60
+  topologies:
+  - name: 4card
+    cards: 4
+    links: required
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  - name: 4card-general
+    cards: 4
+    links: required
+    card_dram_gb: 28.0
+    host_ram_gb: unmeasured
+  artifacts: []
+  yanked: false
   notes: "Available from Sunday, 3.1.2027."
